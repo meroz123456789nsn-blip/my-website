@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التحقق من نتيجة الطالب</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>التحقق من نتيجة الطالب</h1>
+
+<button onclick="sayHello()">اضغط للترحيب</button>
+<p id="welcomeMsg"></p>
+
+<br><br>
+
+<input type="number" id="grade" placeholder="أدخل الدرجة (من 100)">
+<button onclick="checkGrade()">اعرف النتيجة</button>
+
+<p id="result">النتيجة : -</p>
+
+<br>
+<button id="colorBtn" onclick="changeColor()">تغيير لون الخلفية 🎨</button>
+
+<script>
+function sayHello() {
+  document.getElementById("welcomeMsg").innerHTML = "أهلاً بيك يا طالب، نورت الموقع 💗";
+}
+function checkGrade() {
+  let g = document.getElementById("grade").value;
+  let r = document.getElementById("result");
+  if (g == "") {
+    r.innerHTML = "النتيجة : اكتب درجتك الأول";
+    r.style.color = "red";
+  } else if (g >= 90) {
+    r.innerHTML = "النتيجة : ممتاز 🎉";
+    r.style.color = "green";
+  } else if (g >= 80) {
+    r.innerHTML = "النتيجة : جيد جداً 👏";
+    r.style.color = "blue";
+  } else if (g >= 70) {
+    r.innerHTML = "النتيجة : جيد 🙂";
+    r.style.color = "orange";
+  } else if (g >= 60) {
+    r.innerHTML = "النتيجة : مقبول";
+    r.style.color = "#999";
+  } else {
+    r.innerHTML = "النتيجة : راسب، حاول تاني 💪";
+    r.style.color = "red";
+  }
+}
+let colors = ["#eef2f7", "#ffe4ec", "#fff3d6", "#e0f7e9", "#e8e0ff"];
+let i = 0;
+function changeColor() {
+  i = (i + 1) % colors.length;
+  document.body.style.backgroundColor = colors[i];
+}
+</script>
+</body>
+  </html>
